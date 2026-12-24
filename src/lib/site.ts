@@ -10,8 +10,8 @@ export const CONTACT_EMAIL = "vamosmexico2018.ahm@gmail.com";
 export const SITE_NAME = "AuraAI";
 export const APP_NAME = "Aura";
 
-// The canonical production origin. Points at the apex domain the App Store uses.
-export const SITE_URL = "https://auraai-web.vercel.app";
+// The canonical production origin.
+export const SITE_URL = "https://auraai-web-virid.vercel.app";
 
 export const COPYRIGHT_HOLDER = "AuraAI";
 export const LAST_UPDATED = "June 30, 2026";
