@@ -1,15 +1,14 @@
-import type { Metadata } from "next";
+import { pageMetadata } from "@/lib/metadata";
 import { Header } from "@/components/Header";
 import { Footer } from "@/components/Footer";
 import { Reveal } from "@/components/Reveal";
 import { CONTACT_EMAIL, LAST_UPDATED, SITE_NAME, AI_PROVIDER } from "@/lib/site";
 
-export const metadata: Metadata = {
-  title: "Terms of Use",
-  description:
-    "The terms that govern your use of AuraAI — an on-device teaching assistant with an optional, bring-your-own-key AI feature.",
-  alternates: { canonical: "/terms" },
-};
+export const metadata = pageMetadata(
+  "/terms",
+  "Terms of Use",
+  "The terms that govern your use of AuraAI — an on-device teaching assistant with an optional, bring-your-own-key AI feature.",
+);
 
 export default function TermsPage() {
   return (

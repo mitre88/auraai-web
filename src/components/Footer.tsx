@@ -19,22 +19,22 @@ export function Footer() {
             </p>
           </div>
 
-          <nav className="flex gap-12 text-sm">
+          <nav aria-label="Footer" className="flex gap-12 text-sm">
             <div className="flex flex-col gap-2.5">
               <span className="field-label">Product</span>
-              <Link href="/" className="text-ink-soft transition-colors hover:text-coral">
+              <Link href="/" className="text-ink-soft transition-colors hover:text-coral-text">
                 Overview
               </Link>
-              <Link href="/support" className="text-ink-soft transition-colors hover:text-coral">
+              <Link href="/support" className="text-ink-soft transition-colors hover:text-coral-text">
                 Support
               </Link>
             </div>
             <div className="flex flex-col gap-2.5">
               <span className="field-label">Legal</span>
-              <Link href="/privacy" className="text-ink-soft transition-colors hover:text-coral">
+              <Link href="/privacy" className="text-ink-soft transition-colors hover:text-coral-text">
                 Privacy Policy
               </Link>
-              <Link href="/terms" className="text-ink-soft transition-colors hover:text-coral">
+              <Link href="/terms" className="text-ink-soft transition-colors hover:text-coral-text">
                 Terms of Use
               </Link>
             </div>
@@ -47,7 +47,7 @@ export function Footer() {
           </span>
           <a
             href={`mailto:${CONTACT_EMAIL}`}
-            className="stamp-mono transition-colors hover:text-coral"
+            className="stamp-mono transition-colors hover:text-coral-text"
           >
             {CONTACT_EMAIL}
           </a>

@@ -18,6 +18,10 @@ import { ThemedDeviceFrame } from "@/components/DeviceFrame";
 import { AppStoreBadge } from "@/components/AppStoreBadge";
 import { AI_PROVIDER } from "@/lib/site";
 
+export const metadata = {
+  alternates: { canonical: "/" },
+};
+
 const FEATURES = [
   {
     icon: NotebookPen,
@@ -76,7 +80,15 @@ export default function HomePage() {
   return (
     <div className="relative min-h-dvh">
       <Header />
+      <HomeContent />
+      <Footer />
+    </div>
+  );
+}
 
+function HomeContent() {
+  return (
+    <main>
       {/* ── Hero ─────────────────────────────────────────────────────── */}
       <section className="relative overflow-hidden">
         <div className="paper-grain absolute inset-0" aria-hidden="true" />
@@ -92,7 +104,7 @@ export default function HomePage() {
                 <br />
                 keeps your class
                 <br />
-                <span className="text-coral">yours.</span>
+                <span className="text-coral-text">yours.</span>
               </h1>
             </Reveal>
             <Reveal delay={0.12}>
@@ -108,7 +120,7 @@ export default function HomePage() {
                 <AppStoreBadge />
                 <Link
                   href="/privacy"
-                  className="inline-flex items-center gap-1.5 text-sm font-semibold text-ink transition-colors hover:text-coral"
+                  className="inline-flex items-center gap-1.5 text-sm font-semibold text-ink transition-colors hover:text-coral-text"
                 >
                   How we protect student data
                   <ArrowRight className="h-4 w-4" strokeWidth={2} />
@@ -159,7 +171,7 @@ export default function HomePage() {
           {FEATURES.map((f, i) => (
             <Reveal key={f.title} delay={(i % 3) * 0.06}>
               <div className="group h-full bg-paper-raised p-7 transition-colors hover:bg-coral-wash">
-                <div className="grid h-11 w-11 place-items-center rounded-xl bg-coral-wash text-coral transition-colors group-hover:bg-coral group-hover:text-chalk">
+                <div className="grid h-11 w-11 place-items-center rounded-xl bg-coral-wash text-coral transition-colors group-hover:bg-coral group-hover:text-on-coral">
                   <f.icon className="h-5 w-5" strokeWidth={1.8} />
                 </div>
                 <h3 className="mt-5 font-display text-xl text-ink">{f.title}</h3>
@@ -244,7 +256,7 @@ export default function HomePage() {
               <Reveal delay={0.18}>
                 <Link
                   href="/privacy"
-                  className="mt-7 inline-flex items-center gap-1.5 rounded-xl bg-coral px-5 py-3 text-sm font-semibold text-chalk transition-transform hover:-translate-y-0.5"
+                  className="mt-7 inline-flex items-center gap-1.5 rounded-xl bg-coral px-5 py-3 text-sm font-semibold text-on-coral transition-transform motion-safe:hover:-translate-y-0.5"
                 >
                   Read the Privacy Policy
                   <ArrowRight className="h-4 w-4" strokeWidth={2} />
@@ -303,7 +315,7 @@ export default function HomePage() {
               <AppStoreBadge />
               <Link
                 href="/support"
-                className="inline-flex items-center gap-1.5 text-sm font-semibold text-ink transition-colors hover:text-coral"
+                className="inline-flex items-center gap-1.5 text-sm font-semibold text-ink transition-colors hover:text-coral-text"
               >
                 Talk to us
                 <ArrowRight className="h-4 w-4" strokeWidth={2} />
@@ -312,8 +324,6 @@ export default function HomePage() {
           </Reveal>
         </div>
       </section>
-
-      <Footer />
-    </div>
+    </main>
   );
 }
