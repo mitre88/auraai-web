@@ -1,16 +1,15 @@
-import type { Metadata } from "next";
+import { pageMetadata } from "@/lib/metadata";
 import { Mail, Clock, MessageSquareText } from "lucide-react";
 import { Header } from "@/components/Header";
 import { Footer } from "@/components/Footer";
 import { Reveal } from "@/components/Reveal";
 import { CONTACT_EMAIL, SITE_NAME, AI_PROVIDER } from "@/lib/site";
 
-export const metadata: Metadata = {
-  title: "Support",
-  description:
-    "Get help with AuraAI. Contact the team and read answers to common questions about privacy, the AI assistant, API keys, and your data.",
-  alternates: { canonical: "/support" },
-};
+export const metadata = pageMetadata(
+  "/support",
+  "Support",
+  "Get help with AuraAI. Contact the team and read answers to common questions about privacy, the AI assistant, API keys, and your data.",
+);
 
 const FAQ = [
   {
@@ -58,8 +57,8 @@ export default function SupportPage() {
         {/* Contact card */}
         <Reveal delay={0.06}>
           <div className="mt-10 overflow-hidden rounded-3xl border border-hairline bg-paper-raised">
-            <div className="grid gap-px bg-hairline sm:grid-cols-[1.4fr_1fr]">
-              <div className="bg-paper-raised p-8">
+            <div className="grid grid-cols-1 gap-px bg-hairline sm:grid-cols-[1.4fr_1fr]">
+              <div className="bg-paper-raised p-5 sm:p-8">
                 <div className="grid h-11 w-11 place-items-center rounded-xl bg-coral-wash text-coral">
                   <Mail className="h-5 w-5" strokeWidth={1.8} />
                 </div>
@@ -73,13 +72,13 @@ export default function SupportPage() {
                 </p>
                 <a
                   href={`mailto:${CONTACT_EMAIL}?subject=AuraAI%20support`}
-                  className="mt-6 inline-flex items-center gap-2 rounded-xl bg-coral px-5 py-3 text-sm font-semibold text-chalk transition-transform hover:-translate-y-0.5"
+                  className="mt-6 inline-flex max-w-full items-center gap-2 rounded-xl bg-coral px-5 py-3 text-sm font-semibold text-on-coral transition-transform motion-safe:hover:-translate-y-0.5"
                 >
-                  <Mail className="h-4 w-4" strokeWidth={2} />
-                  {CONTACT_EMAIL}
+                  <Mail className="h-4 w-4 shrink-0" strokeWidth={2} />
+                  <span>{CONTACT_EMAIL}</span>
                 </a>
               </div>
-              <div className="flex flex-col justify-center gap-5 bg-paper-raised p-8">
+              <div className="flex flex-col justify-center gap-5 bg-paper-raised p-5 sm:p-8">
                 <div className="flex items-start gap-3">
                   <Clock className="mt-0.5 h-5 w-5 text-green" strokeWidth={1.8} />
                   <div>
@@ -111,11 +110,9 @@ export default function SupportPage() {
           </Reveal>
           <dl className="mt-8 divide-y divide-hairline">
             {FAQ.map((item, i) => (
-              <Reveal key={item.q} delay={Math.min(i * 0.04, 0.2)}>
-                <div className="py-6">
-                  <dt className="font-display text-xl text-ink">{item.q}</dt>
-                  <dd className="mt-2 leading-relaxed text-ink-soft">{item.a}</dd>
-                </div>
+              <Reveal key={item.q} delay={Math.min(i * 0.04, 0.2)} className="py-6">
+                <dt className="font-display text-xl text-ink">{item.q}</dt>
+                <dd className="mt-2 leading-relaxed text-ink-soft">{item.a}</dd>
               </Reveal>
             ))}
           </dl>

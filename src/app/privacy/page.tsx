@@ -1,15 +1,14 @@
-import type { Metadata } from "next";
+import { pageMetadata } from "@/lib/metadata";
 import { Header } from "@/components/Header";
 import { Footer } from "@/components/Footer";
 import { Reveal } from "@/components/Reveal";
 import { AI_PROVIDER, CONTACT_EMAIL, LAST_UPDATED, SITE_NAME } from "@/lib/site";
 
-export const metadata: Metadata = {
-  title: "Privacy Policy",
-  description:
-    "How AuraAI handles your data: student notes and observations stay on your device; only the text you type reaches the optional AI provider.",
-  alternates: { canonical: "/privacy" },
-};
+export const metadata = pageMetadata(
+  "/privacy",
+  "Privacy Policy",
+  "How AuraAI handles your data: student notes and observations stay on your device; only the text you type reaches the optional AI provider.",
+);
 
 export default function PrivacyPage() {
   return (

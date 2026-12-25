@@ -18,7 +18,7 @@ export function ThemeToggle({ label }: { label: string }) {
       aria-label={label}
       title={label}
       onClick={() => setTheme(isDark ? "light" : "dark")}
-      className="grid h-9 w-9 place-items-center rounded-lg border border-hairline text-ink-soft transition-colors hover:border-coral hover:text-coral"
+      className="grid h-9 w-9 place-items-center rounded-lg border border-hairline text-ink-soft transition-colors hover:border-coral hover:text-coral-text"
     >
       {mounted ? (
         isDark ? (

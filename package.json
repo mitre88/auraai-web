@@ -6,6 +6,7 @@
   "scripts": {
     "dev": "next dev",
     "build": "next build",
+    "verify": "tsc --noEmit && npm run build",
     "start": "next start",
     "serve": "npx serve@latest out -l 4331"
   },

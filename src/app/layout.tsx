@@ -19,6 +19,7 @@ export const metadata: Metadata = {
     apple: [{ url: "/icon.svg" }],
   },
   openGraph: {
+    url: "/",
     type: "website",
     siteName: SITE_NAME,
     title: "AuraAI — The chalk-and-notebook assistant for teachers",

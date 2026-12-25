@@ -14,16 +14,16 @@ export function Header() {
           </span>
         </Link>
 
-        <nav className="flex items-center gap-1 sm:gap-2">
+        <nav aria-label="Primary" className="flex items-center gap-1 sm:gap-2">
           <Link
             href="/support"
-            className="rounded-lg px-3 py-2 text-sm font-medium text-ink-soft transition-colors hover:text-coral"
+            className="rounded-lg px-3 py-2 text-sm font-medium text-ink-soft transition-colors hover:text-coral-text"
           >
             Support
           </Link>
           <Link
             href="/privacy"
-            className="hidden rounded-lg px-3 py-2 text-sm font-medium text-ink-soft transition-colors hover:text-coral sm:inline-block"
+            className="hidden rounded-lg px-3 py-2 text-sm font-medium text-ink-soft transition-colors hover:text-coral-text sm:inline-block"
           >
             Privacy
           </Link>

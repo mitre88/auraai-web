@@ -26,6 +26,9 @@
   --ink-soft: #4f5e55;
   /* Fluorescent risograph coral — the one signature accent */
   --coral: #ff4d6d;
+  /* Text on paper needs deeper coral. Keep fluorescent fills with dark ink. */
+  --coral-text: #bb2949;
+  --on-coral: #15191c;
   --coral-soft: #ff8095;
   --coral-wash: #ffe6eb;
   /* Chalkboard / bottle green — the second accent (confirmations, support) */
@@ -46,6 +49,7 @@
   --ink: #e8ebe6;
   --ink-soft: #9faea5;
   --coral: #ff6680;
+  --coral-text: var(--coral);
   --coral-soft: #ff9aab;
   --coral-wash: #3a2630;
   --green: #5fbf8c;
@@ -63,6 +67,8 @@
   --color-ink: var(--ink);
   --color-ink-soft: var(--ink-soft);
   --color-coral: var(--coral);
+  --color-coral-text: var(--coral-text);
+  --color-on-coral: var(--on-coral);
   --color-coral-soft: var(--coral-soft);
   --color-coral-wash: var(--coral-wash);
   --color-green: var(--green);
@@ -94,7 +100,6 @@ body {
   background-color: var(--paper);
   color: var(--ink);
   font-family: var(--font-sans);
-  transition: background-color 0.4s ease, color 0.4s ease;
 }
 
 /* Display headlines use Redaction with tight, editorial spacing. */
@@ -107,14 +112,18 @@ body {
 /* Selection carries the coral chalk mark. */
 ::selection {
   background: var(--coral);
-  color: var(--chalk);
+  color: var(--on-coral);
 }
 
 /* Visible, on-brand focus ring. */
 :focus-visible {
-  outline: 2px solid var(--coral);
+  outline: 2px solid var(--coral-text);
   outline-offset: 3px;
   border-radius: 3px;
+}
+
+.bg-board :focus-visible {
+  outline-color: var(--coral-soft);
 }
 
 /* Ruled notebook paper — drawn as a CSS background (the app's PaperBackground). */
@@ -180,8 +189,24 @@ body {
   background: color-mix(in srgb, var(--coral) 60%, transparent);
 }
 
+a[href^="mailto:"] {
+  overflow-wrap: anywhere;
+}
+
+/* Keyboard navigation can reach a link before its scroll reveal starts. */
+.reveal:focus-within {
+  opacity: 1 !important;
+  transform: none !important;
+}
+
 /* Respect reduced motion globally. */
 @media (prefers-reduced-motion: reduce) {
+  /* Override the exported initial styles even before React hydrates. */
+  .reveal {
+    opacity: 1 !important;
+    transform: none !important;
+  }
+
   *,
   *::before,
   *::after {
@@ -240,7 +265,7 @@ body {
   border-radius: 1px;
 }
 .prose-aura a {
-  color: var(--coral);
+  color: var(--coral-text);
   text-decoration: underline;
   text-underline-offset: 3px;
   text-decoration-thickness: 1px;
